@@ -108,7 +108,7 @@ The Settings Catalog provides access to thousands of individual settings across 
 1. On the **Scope tags** tab, select **+ Select scope tags**, add the **Pharmacy** scope tag (created in **Lab 01 Exercise 2 Task 6**), and select **Select**. Then select **Next**.
 
    > [!IMPORTANT]
-   > Leave the **Default** scope tag selected when you add **Pharmacy**. The policy still applies to every Windows device.
+   > Leave the **Default** scope tag selected when you add **Pharmacy**. Scope tags control administrative visibility, not policy targeting. The assignments in the next step determine which devices receive the policy.
 
 1. On the **Assignments** tab, under **Included groups**, select **Add groups**.
 
@@ -198,7 +198,7 @@ Assignment filters refine policy targeting based on device properties without fo
 1. On the **Rules** tab, switch to the **rule syntax editor** (select **Edit**), then enter:
 
    ```text
-   (device.manufacturer -eq "Microsoft") -and (device.deviceCategory -ne "Kiosk")
+   (device.manufacturer -eq "Microsoft") -and (device.deviceCategory -ne "Kiosk") -and (device.deviceOwnership -eq "Corporate")
    ```
 
 1. Select **OK** to save the rule.
@@ -756,7 +756,7 @@ Update rings control *when* updates install. **Feature update profiles** control
 
 1. Select **Next**.
 
-1. On the **Scope tags** tab, leave the **Default** scope tag (this profile is tenant-wide). Select **Next**.
+1. On the **Scope tags** tab, leave the **Default** scope tag. The device group assignment in the next step determines the profile's targeting. Select **Next**.
 
 1. On the **Assignments** tab, assign to **dyn-Windows-Devices**. Don't add an excluded group for this lab. The included group is a device group, and Intune doesn't support excluding a user group from a device-group assignment.
 
