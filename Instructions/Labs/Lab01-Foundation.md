@@ -1165,7 +1165,7 @@ In this lab, you accomplished the following:
 - Dynamic groups automate policy targeting based on user or device attributes; compound rules using `-and`/`-or` are the canonical pattern for regulatory or per-region scoping
 - Microsoft Entra ID roles + administrative units delegate Entra-level permissions; Intune has a **separate** RBAC system with **custom roles + scope tags** for delegating policy and device administration
 - Scope tags created on day one (Pharmacy) thread through every Intune object you create later — apply them at policy creation time to keep the delegated admin model intact
-- Automatic Intune enrollment requires **MDM user scope** to be set to **All**
+- Automatic Intune enrollment requires the user to be in the **MDM user scope**: **All**, or **Some** with the user included in a selected group. This lab uses **All**. See [Enable automatic MDM enrollment](https://learn.microsoft.com/en-us/intune/device-enrollment/windows/enable-automatic-mdm).
 - The Enrollment Status Page is what shapes the user's first-run experience—use targeted, prioritized profiles to give pilot users a stricter, blocking experience and standard users a faster sign-in
 - Device platform restrictions are the safety net against unauthorized platforms or ownership types (e.g., personal Android blocked, corporate Android Enterprise allowed)
 - Windows Autopilot streamlines device provisioning by pre-registering devices and applying deployment profiles during OOBE
