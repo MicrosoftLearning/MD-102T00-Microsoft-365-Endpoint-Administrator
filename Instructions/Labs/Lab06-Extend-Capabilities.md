@@ -626,7 +626,7 @@ Multi-device Device Query runs one KQL query across every Windows device in your
    EncryptableVolume
    | where ProtectionStatus != "PROTECTED"
    | join LogicalDrive on Device
-   | distinct Device
+   | distinct Device.DeviceName
    ```
    > [!NOTE]
    > You may not see any results, this is merely an indication that all your devices **do** have BitLocker enabled.
