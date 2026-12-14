@@ -604,7 +604,7 @@ Windows LAPS automatically manages and rotates local administrator passwords on 
    - **Administrator Account Name:** Leave as Not configured (uses the built-in Administrator)
    - **Password Complexity:** Large letters + small letters + numbers + special characters (Default)
    - **Password Length:** `14`
-   - **Post Authentication Actions:** Reset the password and logoff the managed account...
+   - **Post Authentication Actions:** Reset the password and logoff the managed account: upon expiry...
    - **Post Authentication Reset Delay:** select Configured and enter `24` for hours
    - **Automatic Account Management Enabled:** The target account will not be automatically managed (Default)
 
