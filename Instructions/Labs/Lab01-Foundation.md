@@ -612,7 +612,7 @@ Windows LAPS automatically manages and rotates local administrator passwords on 
 
 1. On the **Scope tags** tab, select **Next**.
 
-1. On the **Assignments** tab, under **Groups**, select **All devices**.
+1. On the **Assignments** tab, under **Groups**, select **Search by group name**, and then select **All devices**.
 
 1. Select **Next**.
 
