@@ -1007,9 +1007,9 @@ The `CA - Require compliant device (Pharmacy pilot)` Conditional Access policy y
 
 1. Open a new browser tab to **https://entra.microsoft.com** → **Monitoring & health** → **Sign-in logs**.
 
-1. On the **User sign-ins (interactive)** tab, select **Add filter** to filter by **User principal name** for the same pilot user, and set the **Date range** filter to **Last 24 hours**.
+1. On the **User sign-ins (non-interactive)** tab, select **Add filter** to filter by **User principal name** for the same pilot user, and set the **Date range** filter to **Last 24 hours**.
 
-1. Select a sign-in entry where the **Application** column shows an actual cloud app or resource — for example **Microsoft Intune admin center**, **Office 365**, or **Microsoft 365 admin portal**. Avoid entries for **Device Registration Service** or similar system/enrollment apps.
+1. Select a sign-in entry where the **Application** column shows an actual cloud app or resource — for example **Microsoft Intune admin center**, **Microsoft Office**, or **Microsoft 365 admin portal**. Avoid entries for **Device Registration Service** or similar system/enrollment apps.
 
    > [!NOTE]
    > Conditional Access doesn't evaluate local Windows sign-ins, Windows Hello for Business, or device registration entries. If the tab shows **Not applicable**, choose a sign-in for an actual cloud app.
