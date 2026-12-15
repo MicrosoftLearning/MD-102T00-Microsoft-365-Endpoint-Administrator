@@ -820,17 +820,11 @@ Contoso Healthcare doesn't want personal Android phones enrolling in Intune — 
 
 You'll now enroll two Windows 11 devices (SEA-DEV1 and SEA-DEV2) into Intune by performing a Microsoft Entra join. This simulates a user-driven enrollment scenario where an employee joins their device to the corporate tenant.
 
-### Task 1: Perform a Microsoft Entra join and enrollment on SEA-DEV1
+### Task 1: Perform a Microsoft Entra join and Intune enrollment on SEA-DEV1
 
-1. On **SEA-DEV1**, sign out of the current session if signed in.
+1. On **SEA-DEV1**, ensure you are signed in with the local administrator account.
 
-1. At the Windows sign-in screen, select **Admin** from the account list in the lower-left corner. (If **Admin** isn't listed, select **Other user** and enter the username `Admin`.)
-
-1. Sign in with the local administrator account:
-   - **Username:** `Admin`
-   - **Password:** (provided by your lab environment)
-
-1. After signing in, open **Settings** (press `Windows + I`).
+1. Open **Settings** (press `Windows + I`).
 
 1. Navigate to **Accounts** → **Access work or school**.
 
@@ -847,43 +841,11 @@ You'll now enroll two Windows 11 devices (SEA-DEV1 and SEA-DEV2) into Intune by 
 
 1. On the **You're all set!** page, select **Done**.
 
-**You have successfully enrolled SEA-DEV1 in Microsoft Entra and Intune.**
+**You have successfully joined SEA-DEV1 to Microsoft Entra and enrolled in Intune.**
 
 ---
 
-### Task 2: Verify SEA-DEV1 enrollment in the Intune admin center
-
-1. On **SEA-DEV1**, open **Microsoft Edge** and navigate to **https://intune.microsoft.com**.
-
-1. Sign in as **admin@<TenantPrefix>.onmicrosoft.com** (if not already signed in).
-
-1. In the **Microsoft Intune admin center**, select **Devices**, and then select **All devices**.
-
-1. Verify that **SEA-DEV1** appears in the device list with:
-   - **Managed by:** Intune
-   - **Ownership:** Corporate
-   - **Compliance:** Compliant (may show "Not evaluated" initially)
-
-1. Select **SEA-DEV1** from the list to view device details.
-
-1. In the **SEA-DEV1** page, review the following:
-   - **Essentials** Device name, OS, compliance status, and last check-in time.
-   - **Device details** Serial number, TPM version, and total storage space.
-   - **Reports** > **Discovered apps:** Discovered apps populate over time as app inventory syncs.
-
-1. Tag this device as a Pharmacy clinical device so the delegated **Pharmacy Helpdesk** admin can see and act on it in later labs. On the **SEA-DEV1** device page, in the **Essentials** section, hover over the **Scope tags** label `Default` and then select the pencil icon to **Edit scope tags**.
-
-1. In the **Edit properties** page, select **+ Add scope tags**.
-
-1. In the **Scoping** pane, select the checkbox to the left of **Pharmacy** (the scope tag you created in **Exercise 2 Task 6**), then select **Select**.
-
-1. Select **Next**, and then select **Save**.
-
-**You have successfully verified SEA-DEV1 enrollment in Intune.**
-
----
-
-### Task 3: Perform a Microsoft Entra join and enrollment on SEA-DEV2
+### Task 2: Perform a Microsoft Entra join and Intune enrollment on SEA-DEV2
 
 1. Switch to **SEA-DEV2**.
 
@@ -915,7 +877,42 @@ You'll now enroll two Windows 11 devices (SEA-DEV1 and SEA-DEV2) into Intune by 
    - **User:** `JoniS@<TenantPrefix>.OnMicrosoft.com`
    - **Password:** (Joni Sherman's password) (use the pre-provided `<UserPassword>`)
 
-**You have successfully enrolled SEA-DEV2 in Microsoft Entra and Intune.**
+**You have successfully joined SEA-DEV2 to Microsoft Entra and enrolled in Intune.**
+
+---
+
+### Task 3: Verify SEA-DEV1 enrollment in the Intune admin center
+
+1. On **SEA-DEV1**, open **Microsoft Edge** and navigate to **https://intune.microsoft.com**.
+
+1. Sign in as **admin@<TenantPrefix>.onmicrosoft.com** (if not already signed in).
+
+1. In the **Microsoft Intune admin center**, select **Devices**, and then select **All devices**.
+
+1. Verify that **SEA-DEV1** appears in the device list with:
+   - **Managed by:** Intune
+   - **Ownership:** Corporate
+   - **Compliance:** Compliant (may show "Not evaluated" initially)
+
+   >[NOTE]
+   >It may take a few minutes fpor SEA-DEV1 to appear in the list. You will need to wait until it appears before continuing. 
+
+1. Select **SEA-DEV1** from the list to view device details.
+
+1. In the **SEA-DEV1** page, review the following:
+   - **Essentials** Device name, OS, compliance status, and last check-in time.
+   - **Device details** Serial number, TPM version, and total storage space.
+   - **Reports** > **Discovered apps:** Discovered apps populate over time as app inventory syncs.
+
+1. Tag this device as a Pharmacy clinical device so the delegated **Pharmacy Helpdesk** admin can see and act on it in later labs. On the **SEA-DEV1** device page, in the **Essentials** section, hover over the **Scope tags** label `Default` and then select the pencil icon to **Edit scope tags**.
+
+1. In the **Edit properties** page, select **+ Add scope tags**.
+
+1. In the **Scoping** pane, select the checkbox to the left of **Pharmacy** (the scope tag you created in **Exercise 2 Task 6**), then select **Select**.
+
+1. Select **Next**, and then select **Save**.
+
+**You have successfully verified SEA-DEV1 enrollment in Intune.**
 
 ---
 
