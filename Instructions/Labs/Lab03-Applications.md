@@ -58,7 +58,9 @@ Microsoft Store apps are modern Windows applications distributed through the Mic
 
 ### Task 1: Add a Microsoft Store app
 
-1. On **SEA-DEV1**, open **Microsoft Edge** and navigate to **https://intune.microsoft.com**.
+1. On **SEA-DEV1**, ensure you are signed in as `Megan Bowen`.
+
+1. Open **Microsoft Edge** and navigate to **https://intune.microsoft.com**.
 
 1. Sign in as **admin@<TenantPrefix>.onmicrosoft.com**.
 
@@ -72,16 +74,16 @@ Microsoft Store apps are modern Windows applications distributed through the Mic
 
 1. On the **App information** tab, select **Search the Microsoft Store app (new)**.
 
-1. In the **Search the Microsoft Store app (new)** pane, search for `Microsoft To Do`.
+1. In the **Search the Microsoft Store app (new)** pane, search for `Company Portal`.
 
-1. Select **Microsoft To Do: Lists, Tasks & Reminders** from the search results.
+1. Select **Company Portal** from the search results.
 
 1. Select **Select**.
 
 1. On the **App information** page, verify the app details:
-   - **Name:** Microsoft To Do
-   - **Publisher:** Microsoft Corporation
+   - **Name:** Company Portal
    - **Description:** (auto-populated from Store)
+   - **Publisher:** Microsoft Corporation
 
 1. Select **Next**, then select **Next** again to skip the **Scope tags** tab.
 
@@ -116,12 +118,12 @@ Microsoft Store apps are modern Windows applications distributed through the Mic
 
 1. Wait for the sync to complete (typically 1–2 minutes).
 
-1. After sync, open the **Start menu** and search for `Microsoft To Do`.
+1. After sync, open the **Start menu** and search for `Company Portal`.
 
 1. Verify the app appears in the search results and can be launched.
 
    > [!NOTE]
-   > You can also sync from **Devices** → **Windows** → **SEA-DEV1** → **Sync** → **Yes**. To check installation, open **Monitor** → **All apps** on the device page and review **Installation status** for **Microsoft To Do**.
+   > You can also sync from **Devices** → **Windows** → **SEA-DEV1** → **Sync** → **Yes**. To check installation, open **Monitor** → **All apps** on the device page and review **Installation status** for **Company Portal**.
 
 **You have successfully verified Microsoft Store app installation.**
 
@@ -481,9 +483,9 @@ The Enterprise App Catalog (part of Microsoft Intune Enterprise Application Mana
 
 1. Select **Next**.
 
-1. On the **Supersedence** tab, select **Next** (no supersedence relationship needed — this is the first version of this app).
-
 1. On the **Scope tags** tab, select **Next**.
+
+1. On the **Supersedence** tab, select **Next** (no supersedence relationship needed — this is the first version of this app).
 
 1. On the **Assignments** tab, under **Available for enrolled devices**, select **Add group**.
 
@@ -886,7 +888,7 @@ Congratulations! You've completed Lab 03: Manage applications.
 In this lab, you accomplished the following:
 
 **Exercise 1: Deploy Microsoft Store apps**
-- Added a Microsoft Store app (Microsoft To Do) to Intune
+- Added a Microsoft Store app (Company Portal) to Intune
 - Assigned the app as Required to automatically install on devices
 - Verified installation on a managed device
 

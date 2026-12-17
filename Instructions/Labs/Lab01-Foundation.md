@@ -477,24 +477,37 @@ Microsoft Entra ID roles (Task 1–5) delegate Entra-level permissions. Intune i
 
 1. Select **Next**.
 
-1. On the **Permissions** page, select **Yes** for the following permissions (leave everything else **No** — this is principle of least privilege). Portal labels group permissions into categories like **Managed devices**, **Remote tasks**, **Organization**, and **Roles**. Match the closest available labels in your portal:
+1. On the **Permissions** page, configure the following permissions (leave everything else **No** — this is principle of least privilege). Portal labels group permissions into categories like **Managed devices**, **Remote tasks**, **Organization**, and **Roles**. Match the closest available labels in your portal:
 
-   - **Device compliance policies**, **Device configurations**, **Endpoint Protection Reports**, **Managed apps**, **Mobile apps**, **Security baselines:** 
+   - **Device compliance policies:**
       - Read = **Yes**
       - Create, Update, Delete, and Assign = **No**
-   - **Managed devices:** 
+   - **Device configurations:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Endpoint Protection Reports:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Managed apps:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Managed devices:**
       - Update, Set primary user, Read = **Yes**
       - Delete = **No**
-   - **Organization:**
+   - **Mobile apps:**
       - Read = **Yes**
-   - **Roles:**
-      - Read = **Yes**
-   - **Remote Help app:**
+      - Create, Update, Delete, and Assign = **No**
+   - **Organization:** Read = **Yes**
+   - **Remote Help app**:
       - Take full control, View screen = **Yes**
    - **Remote assistance connectors:**
       - Read = **Yes**
-   - **Remote tasks:** 
+   - **Remote tasks:**
       - Offer remote assistance, Collect diagnostics, Reboot now, Sync devices = **Yes**
+   - **Roles:** Read = **Yes**
+   - **Security baselines:** 
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
 
 1. Select **Next**.
 
