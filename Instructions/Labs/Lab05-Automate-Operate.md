@@ -882,7 +882,7 @@ In this lab, you accomplished the following:
 - Built-in reports and the Tenant status dashboard provide operational visibility
 
 **Next Steps:**
-In Lab 06, you'll extend Intune capabilities using the Intune Suite (Endpoint Privilege Management, Remote Help, Advanced Analytics) and explore cloud-hosted desktops (Windows 365 and Azure Virtual Desktop).
+In Lab 06, you'll extend Intune capabilities using Intune advanced capabilities (Endpoint Privilege Management, Remote Help, Advanced Analytics) and explore cloud-hosted desktops (Windows 365 and Azure Virtual Desktop).
 
 ---
 
