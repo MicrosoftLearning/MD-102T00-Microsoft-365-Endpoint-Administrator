@@ -54,31 +54,6 @@ This lab requires:
 
 ---
 
-> [!IMPORTANT]
-> **Activate the Microsoft Intune Suite 90-day trial now.** Labs 03, 04, and 06 require Intune Suite features. The trial is free and doesn't require a payment method. You can start it only once per tenant. If it's already active, skip these steps.
->
-> 1. In the **Microsoft Intune admin center** (`https://intune.microsoft.com`), select **Tenant administration**, and then select **Intune add-ons**.
-> 2. Ensure you are on the **All add-ons** tab.
-> 3. In the row for **Microsoft Intune Suite**, under the **Try or Buy** column, select **View details**. If the **Try or Buy** column isn't visible, scroll horizontally.
-> 4. In the details pane, select **To try or buy, go to Microsoft 365 admin center**. A new tab opens to the Microsoft 365 admin center product page.
-> 5. On the **Microsoft Intune Suite** offer page, select **Start free trial**.
-> 6. On the **Checkout** page, confirm: **Microsoft Intune Suite Trial**, 90-day term, 250 licenses, **USD 0.00**, no payment method required.
-> 7. Select **Edit**, fill the organization profile form with the following information, then select **Save**:
-> - **First name**: MOD
-> - **Last name**: `Administrator1` (the form rejects `Administrator`)
-> - **Address line 1**: `1 Microsoft Way`
-> - **City**: `Redmond`
-> - **State**: Washington
-> - **ZIP**: `98052`
-> - **Phone**: `425-555-1234`
-> - **Email address**: admin@<TenantPrefix>.onmicrosoft.com
-> 8. After the organization profile is saved, select **Try now** to activate the trial.
-> 9. Return to the Intune admin center and refresh the **Intune add-ons** page. On the **Your add-ons** tab, confirm that **Microsoft Intune Suite Trial** appears with a **Purchased quantity** of **250**. This can take a few minutes.
->
-> On the **All add-ons** tab, the individual add-ons still show **Available for trial or purchase**. That's expected because the Suite trial includes them.
-
----
-
 ## Exercise 1: Configure users and groups
 
 ### Scenario
@@ -477,24 +452,37 @@ Microsoft Entra ID roles (Task 1–5) delegate Entra-level permissions. Intune i
 
 1. Select **Next**.
 
-1. On the **Permissions** page, select **Yes** for the following permissions (leave everything else **No** — this is principle of least privilege). Portal labels group permissions into categories like **Managed devices**, **Remote tasks**, **Organization**, and **Roles**. Match the closest available labels in your portal:
+1. On the **Permissions** page, configure the following permissions (leave everything else **No** — this is principle of least privilege). Portal labels group permissions into categories like **Managed devices**, **Remote tasks**, **Organization**, and **Roles**. Match the closest available labels in your portal:
 
-   - **Device compliance policies**, **Device configurations**, **Endpoint Protection Reports**, **Managed apps**, **Mobile apps**, **Security baselines:** 
+   - **Device compliance policies:**
       - Read = **Yes**
       - Create, Update, Delete, and Assign = **No**
-   - **Managed devices:** 
+   - **Device configurations:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Endpoint Protection Reports:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Managed apps:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Managed devices:**
       - Update, Set primary user, Read = **Yes**
       - Delete = **No**
-   - **Organization:**
+   - **Mobile apps:**
       - Read = **Yes**
-   - **Roles:**
-      - Read = **Yes**
-   - **Remote Help app:**
+      - Create, Update, Delete, and Assign = **No**
+   - **Organization:** Read = **Yes**
+   - **Remote Help app**:
       - Take full control, View screen = **Yes**
    - **Remote assistance connectors:**
       - Read = **Yes**
-   - **Remote tasks:** 
+   - **Remote tasks:**
       - Offer remote assistance, Collect diagnostics, Reboot now, Sync devices = **Yes**
+   - **Roles:** Read = **Yes**
+   - **Security baselines:** 
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
 
 1. Select **Next**.
 
@@ -604,7 +592,7 @@ Windows LAPS automatically manages and rotates local administrator passwords on 
    - **Administrator Account Name:** Leave as Not configured (uses the built-in Administrator)
    - **Password Complexity:** Large letters + small letters + numbers + special characters (Default)
    - **Password Length:** `14`
-   - **Post Authentication Actions:** Reset the password and logoff the managed account...
+   - **Post Authentication Actions:** Reset the password and logoff the managed account: upon expiry...
    - **Post Authentication Reset Delay:** select Configured and enter `24` for hours
    - **Automatic Account Management Enabled:** The target account will not be automatically managed (Default)
 
@@ -612,7 +600,7 @@ Windows LAPS automatically manages and rotates local administrator passwords on 
 
 1. On the **Scope tags** tab, select **Next**.
 
-1. On the **Assignments** tab, under **Groups**, select **All devices**.
+1. On the **Assignments** tab, under **Groups**, select **Search by group name**, and then select **All devices**.
 
 1. Select **Next**.
 
@@ -820,17 +808,11 @@ Contoso Healthcare doesn't want personal Android phones enrolling in Intune — 
 
 You'll now enroll two Windows 11 devices (SEA-DEV1 and SEA-DEV2) into Intune by performing a Microsoft Entra join. This simulates a user-driven enrollment scenario where an employee joins their device to the corporate tenant.
 
-### Task 1: Perform a Microsoft Entra join and enrollment on SEA-DEV1
+### Task 1: Perform a Microsoft Entra join and Intune enrollment on SEA-DEV1
 
-1. On **SEA-DEV1**, sign out of the current session if signed in.
+1. On **SEA-DEV1**, ensure you are signed in with the local administrator account.
 
-1. At the Windows sign-in screen, select **Admin** from the account list in the lower-left corner. (If **Admin** isn't listed, select **Other user** and enter the username `Admin`.)
-
-1. Sign in with the local administrator account:
-   - **Username:** `Admin`
-   - **Password:** (provided by your lab environment)
-
-1. After signing in, open **Settings** (press `Windows + I`).
+1. Open **Settings** (press `Windows + I`).
 
 1. Navigate to **Accounts** → **Access work or school**.
 
@@ -847,43 +829,11 @@ You'll now enroll two Windows 11 devices (SEA-DEV1 and SEA-DEV2) into Intune by 
 
 1. On the **You're all set!** page, select **Done**.
 
-**You have successfully enrolled SEA-DEV1 in Microsoft Entra and Intune.**
+**You have successfully joined SEA-DEV1 to Microsoft Entra and enrolled in Intune.**
 
 ---
 
-### Task 2: Verify SEA-DEV1 enrollment in the Intune admin center
-
-1. On **SEA-DEV1**, open **Microsoft Edge** and navigate to **https://intune.microsoft.com**.
-
-1. Sign in as **admin@<TenantPrefix>.onmicrosoft.com** (if not already signed in).
-
-1. In the **Microsoft Intune admin center**, select **Devices**, and then select **All devices**.
-
-1. Verify that **SEA-DEV1** appears in the device list with:
-   - **Managed by:** Intune
-   - **Ownership:** Corporate
-   - **Compliance:** Compliant (may show "Not evaluated" initially)
-
-1. Select **SEA-DEV1** from the list to view device details.
-
-1. In the **SEA-DEV1** page, review the following:
-   - **Essentials** Device name, OS, compliance status, and last check-in time.
-   - **Device details** Serial number, TPM version, and total storage space.
-   - **Reports** > **Discovered apps:** Discovered apps populate over time as app inventory syncs.
-
-1. Tag this device as a Pharmacy clinical device so the delegated **Pharmacy Helpdesk** admin can see and act on it in later labs. On the **SEA-DEV1** device page, in the **Essentials** section, hover over the **Scope tags** label `Default` and then select the pencil icon to **Edit scope tags**.
-
-1. In the **Edit properties** page, select **+ Add scope tags**.
-
-1. In the **Scoping** pane, select the checkbox to the left of **Pharmacy** (the scope tag you created in **Exercise 2 Task 6**), then select **Select**.
-
-1. Select **Next**, and then select **Save**.
-
-**You have successfully verified SEA-DEV1 enrollment in Intune.**
-
----
-
-### Task 3: Perform a Microsoft Entra join and enrollment on SEA-DEV2
+### Task 2: Perform a Microsoft Entra join and Intune enrollment on SEA-DEV2
 
 1. Switch to **SEA-DEV2**.
 
@@ -915,7 +865,42 @@ You'll now enroll two Windows 11 devices (SEA-DEV1 and SEA-DEV2) into Intune by 
    - **User:** `JoniS@<TenantPrefix>.OnMicrosoft.com`
    - **Password:** (Joni Sherman's password) (use the pre-provided `<UserPassword>`)
 
-**You have successfully enrolled SEA-DEV2 in Microsoft Entra and Intune.**
+**You have successfully joined SEA-DEV2 to Microsoft Entra and enrolled in Intune.**
+
+---
+
+### Task 3: Verify SEA-DEV1 enrollment in the Intune admin center
+
+1. On **SEA-DEV1**, open **Microsoft Edge** and navigate to **https://intune.microsoft.com**.
+
+1. Sign in as **admin@<TenantPrefix>.onmicrosoft.com** (if not already signed in).
+
+1. In the **Microsoft Intune admin center**, select **Devices**, and then select **All devices**.
+
+1. Verify that **SEA-DEV1** appears in the device list with:
+   - **Managed by:** Intune
+   - **Ownership:** Corporate
+   - **Compliance:** Compliant (may show "Not evaluated" initially)
+
+   >[NOTE]
+   >It may take a few minutes fpor SEA-DEV1 to appear in the list. You will need to wait until it appears before continuing. 
+
+1. Select **SEA-DEV1** from the list to view device details.
+
+1. In the **SEA-DEV1** page, review the following:
+   - **Essentials** Device name, OS, compliance status, and last check-in time.
+   - **Device details** Serial number, TPM version, and total storage space.
+   - **Reports** > **Discovered apps:** Discovered apps populate over time as app inventory syncs.
+
+1. Tag this device as a Pharmacy clinical device so the delegated **Pharmacy Helpdesk** admin can see and act on it in later labs. On the **SEA-DEV1** device page, in the **Essentials** section, hover over the **Scope tags** label `Default` and then select the pencil icon to **Edit scope tags**.
+
+1. In the **Edit properties** page, select **+ Add scope tags**.
+
+1. In the **Scoping** pane, select the checkbox to the left of **Pharmacy** (the scope tag you created in **Exercise 2 Task 6**), then select **Select**.
+
+1. Select **Next**, and then select **Save**.
+
+**You have successfully verified SEA-DEV1 enrollment in Intune.**
 
 ---
 

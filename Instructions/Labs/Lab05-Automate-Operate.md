@@ -519,20 +519,36 @@ This is the culmination of Thread A across the whole lab series. By the end of t
 1. Select **Edit** next to **Permissions**.
 
 1. Review the **Permissions** tab. Confirm the permissions are set correctly:
-   - **Device compliance policies**, **Device configurations**, **Endpoint Protection Reports**, **Managed apps**, **Mobile apps**, **Security baselines:**
+
+   - **Device compliance policies:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Device configurations:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Endpoint Protection Reports:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
+   - **Managed apps:**
       - Read = **Yes**
       - Create, Update, Delete, and Assign = **No**
    - **Managed devices:**
       - Update, Set primary user, Read = **Yes**
       - Delete = **No**
+   - **Mobile apps:**
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
    - **Organization:** Read = **Yes**
-   - **Roles:** Read = **Yes**
    - **Remote Help app**:
       - Take full control, View screen = **Yes**
    - **Remote assistance connectors:**
       - Read = **Yes**
    - **Remote tasks:**
       - Offer remote assistance, Collect diagnostics, Reboot now, Sync devices = **Yes**
+   - **Roles:** Read = **Yes**
+   - **Security baselines:** 
+      - Read = **Yes**
+      - Create, Update, Delete, and Assign = **No**
 
 1. Go back to **Pharmacy Helpdesk | Properties** and confirm the **Pharmacy** scope tag is listed under **Scope tags**.
 
@@ -866,7 +882,7 @@ In this lab, you accomplished the following:
 - Built-in reports and the Tenant status dashboard provide operational visibility
 
 **Next Steps:**
-In Lab 06, you'll extend Intune capabilities using the Intune Suite (Endpoint Privilege Management, Remote Help, Advanced Analytics) and explore cloud-hosted desktops (Windows 365 and Azure Virtual Desktop).
+In Lab 06, you'll extend Intune capabilities using Intune advanced capabilities (Endpoint Privilege Management, Remote Help, Advanced Analytics) and explore cloud-hosted desktops (Windows 365 and Azure Virtual Desktop).
 
 ---
 

@@ -17,7 +17,7 @@ lab:
 
 ## Lab scenario
 
-You are **Jordan Chen**, Modern Endpoint Administrator at Contoso Healthcare. You've implemented a comprehensive Intune environment (Labs 01-05) and now want to leverage premium capabilities from the **Microsoft Intune Suite**. You'll configure Endpoint Privilege Management (EPM) to control application elevation, deploy Remote Help for secure remote assistance, review Advanced Analytics dashboards, and explore cloud-hosted desktop scenarios (Windows 365 and Azure Virtual Desktop).
+You are **Jordan Chen**, Modern Endpoint Administrator at Contoso Healthcare. You've implemented a comprehensive Intune environment (Labs 01-05) and now want to leverage Intune advanced capabilities. You'll configure Endpoint Privilege Management (EPM) to control application elevation, deploy Remote Help for secure remote assistance, review Advanced Analytics dashboards, and explore cloud-hosted desktop scenarios (Windows 365 and Azure Virtual Desktop).
 
 By the end of this lab, you'll have:
 - Enabled Endpoint Privilege Management in tenant settings
@@ -46,7 +46,6 @@ By the end of this lab, you'll have:
 
 This lab requires:
 - Completion of **Lab 01** (devices enrolled)
-- **Microsoft Intune Suite trial active** (activated in **Lab 01** prerequisites) — required for Endpoint Privilege Management, Remote Help, and Advanced Analytics
 - Access to the Contoso Microsoft 365 tenant (`<TenantPrefix>.onmicrosoft.com`)
 - Global Administrator or Intune Administrator credentials
 - **SEA-DEV1**, **SEA-DEV2**, and **SEA-DEV3** (enrolled Windows 11 devices)
@@ -57,11 +56,11 @@ This lab requires:
 
 ### Scenario
 
-Endpoint Privilege Management allows standard users to run specific applications with elevated privileges without granting full administrator rights. With the Intune Suite trial active (from **Lab 01** prerequisites), EPM is already provisioned in your tenant. You'll verify it's available, create elevation settings and rules policies, and test different elevation scenarios.
+Endpoint Privilege Management allows standard users to run specific applications with elevated privileges without granting full administrator rights. With the lab tenant licensing, EPM is already provisioned in your tenant. You'll verify it's available, create elevation settings and rules policies, and test different elevation scenarios.
 
 ### Task 1: Verify Endpoint Privilege Management is available
 
-**Endpoint Privilege Management** is one of the Microsoft Intune Suite add-on capabilities. With the Suite trial activated in **Lab 01** prerequisites, EPM is already provisioned in your tenant — there is no separate tenant-wide "Enable EPM" toggle. Instead, you enable EPM on individual devices by deploying a **Windows elevation settings policy** with the **Endpoint Privilege Management** setting set to **Enabled** (you'll do that in Task 2).
+**Endpoint Privilege Management** is one of the Microsoft Intune advanced capabilities. EPM is already provisioned in your tenant — there is no separate tenant-wide "Enable EPM" toggle. Instead, you enable EPM on individual devices by deploying a **Windows elevation settings policy** with the **Endpoint Privilege Management** setting set to **Enabled** (you'll do that in Task 2).
 
 1. In the **Microsoft Intune admin center**, navigate to **Endpoint security** → **Endpoint Privilege Management**.
 
@@ -71,9 +70,6 @@ Endpoint Privilege Management allows standard users to run specific applications
    - **Policies** (where you'll create elevation settings and elevation rules policies)
    - **Reusable settings** (shared certificate groups for use across rules)
    - **Elevation requests** (live and historical support-approved elevation requests)
-
-   > [!IMPORTANT]
-   > If the EPM blade shows a licensing banner, return to **Lab 01 prerequisites** and complete the Microsoft Intune Suite trial activation before continuing.
 
 **You have successfully verified Endpoint Privilege Management is available.**
 
@@ -328,7 +324,7 @@ Remote Help provides secure, audited remote assistance for enrolled devices. IT 
 
 ### Task 2: Assign Remote Help licenses
 
-Remote Help requires Microsoft Intune Suite licensing.
+Remote Help requires a Microsoft E3 or standalone Intune Suite license.
 
 1. In **Microsoft Edge**, navigate to **`https://admin.cloud.microsoft`**.
 
@@ -340,7 +336,7 @@ Remote Help requires Microsoft Intune Suite licensing.
 
 1. Select the **Licenses and apps** tab.
 
-1. Verify **Microsoft Intune Suite** is assigned (or assign it if not present).
+1. Verify **Microsoft E5** is assigned (or assign it if not present).
 
 1. Repeat for **Joni Sherman** (sharer role—end user receiving help) and for **Lee Gu** (Pharmacy Helpdesk role).
 
@@ -517,12 +513,9 @@ The `Pharmacy Helpdesk` role assigned to **Lee Gu** in **Lab 05 Exercise 3** gra
 
 ### Scenario
 
-**Advanced Analytics** (part of Intune Suite and other eligible Intune advanced capability licenses) provides ML-powered insights into device performance, anomaly detection, and resource utilization. **Device Query** uses Kusto Query Language (KQL) to run ad-hoc queries against Windows device telemetry — either against a single device (live) or across many devices. This is the upper-intermediate replacement for "please run remote desktop and check" — a delegated admin can answer real support questions without ever touching a user's device.
+**Advanced Analytics**  provides ML-powered insights into device performance, anomaly detection, and resource utilization. **Device Query** uses Kusto Query Language (KQL) to run ad-hoc queries against Windows device telemetry — either against a single device (live) or across many devices. This is the upper-intermediate replacement for "please run remote desktop and check" — a delegated admin can answer real support questions without ever touching a user's device.
 
 The Intune Suite trial activated in **Lab 01** includes Advanced Analytics, so this exercise is fully hands-on.
-
-> [!IMPORTANT]
-> Device Query requires an active Intune Suite trial or another license that includes Intune Advanced Analytics. The device must also be enrolled in Endpoint Analytics.
 
 > [!NOTE]
 > Empty results are normal on a fresh tenant until a Windows device checks in to Endpoint Analytics and returns the required inventory.
@@ -837,7 +830,7 @@ You have completed all 6 labs in the MD-102: Microsoft 365 Endpoint Administrato
 - Implement endpoint security with Microsoft Defender for Endpoint, BitLocker, and endpoint security policies
 - Automate management with Microsoft Graph PowerShell
 - Implement RBAC with scope tags for delegated administration
-- Extend capabilities with Microsoft Intune Suite (EPM, Remote Help, Cloud PKI, Microsoft Tunnel)
+- Extend capabilities with Microsoft Intune advanced capabilites (EPM, Remote Help, Cloud PKI, Microsoft Tunnel)
 - Support cloud-hosted desktops with Windows 365 and Azure Virtual Desktop
 
 **Next Steps:**
